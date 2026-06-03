@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelAI | Enterprise Email Spam & Phishing Detection Platform</title>
+  <meta name="description" content="Production-grade AI email cybersecurity platform using Natural Language Processing, Machine Learning, and Explainable AI.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-section">
+          <div class="brand-icon">
+            <i data-lucide="shield-alert" style="width: 28px; height: 28px;"></i>
+          </div>
+          <span class="brand-title">SentinelAI</span>
+        </div>
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a class="nav-link active" data-target="dashboard-page" id="nav-dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>AI Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-target="analyzer-page" id="nav-analyzer">
+                <i data-lucide="scan-line"></i>
+                <span>Email Analyzer</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-target="insights-page" id="nav-insights">
+                <i data-lucide="brain-circuit"></i>
+                <span>AI Insights</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-target="evaluation-page" id="nav-evaluation">
+                <i data-lucide="git-branch"></i>
+                <span>Model Evaluation</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-target="dataset-page" id="nav-dataset">
+                <i data-lucide="database"></i>
+                <span>Dataset Explorer</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="profile-avatar">AI</div>
+          <div class="profile-info">
+            <span class="profile-name">Research Portal</span>
+            <span class="profile-role">Intern Showcase</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-header">
+        <div class="header-title-wrapper">
+          <h1 id="page-title">AI Dashboard</h1>
+        </div>
+        <div class="header-status">
+          <div class="pulse-dot"></div>
+          <span>Model Engine Active</span>
+        </div>
+      </header>
+
+      <!-- Page Containers -->
+      <div class="page-container">
+        
+        <!-- PAGE 1: AI DASHBOARD -->
+        <section id="dashboard-page" class="page active">
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="card primary-hover">
+              <div class="card-title">
+                <span>Total Analyzed</span>
+                <i data-lucide="mail"></i>
+              </div>
+              <div class="metric-value" id="stat-total">1,420</div>
+              <div class="metric-sub up">
+                <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                <span>+12.4% this week</span>
+              </div>
+            </div>
+
+            <div class="card danger-hover">
+              <div class="card-title">
+                <span>Spam Detected</span>
+                <i data-lucide="octagon-alert"></i>
+              </div>
+              <div class="metric-value" id="stat-spam">412</div>
+              <div class="metric-sub up">
+                <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                <span>+4.2% spam rate</span>
+              </div>
+            </div>
+
+            <div class="card warning-hover">
+              <div class="card-title">
+                <span>Phishing Blocked</span>
+                <i data-lucide="hook"></i>
+              </div>
+              <div class="metric-value" id="stat-phish">285</div>
+              <div class="metric-sub down">
+                <i data-lucide="arrow-down-right" style="width: 14px; height: 14px;"></i>
+                <span>-1.8% vs last week</span>
+              </div>
+            </div>
+
+            <div class="card success-hover">
+              <div class="card-title">
+                <span>Model Accuracy</span>
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <div class="metric-value" id="stat-accuracy">98.4%</div>
+              <div class="metric-sub">
+                <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--success);"></i>
+                <span>Active: RoBERTa</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>Threat Analysis Trend (Last 14 Days)</h3>
+                <div class="badge accent">glowing analytics</div>
+              </div>
+              <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>Category Distribution</h3>
+                <i data-lucide="pie-chart" style="color: var(--text-muted);"></i>
+              </div>
+              <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feed Card -->
+          <div class="card feed-card">
+            <div class="feed-header">
+              <h3>Live Analysis Activity Feed</h3>
+              <span class="badge accent">Real-Time Ingestion</span>
+            </div>
+            <div class="feed-list" id="dashboard-feed-list">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: EMAIL ANALYZER -->
+        <section id="analyzer-page" class="page">
+          <div class="analyzer-grid">
+            
+            <!-- Left Side: Inputs -->
+            <div class="input-section">
+              <div class="card">
+                <div class="chart-header" style="margin-bottom: 16px;">
+                  <h3>Threat Classification Input</h3>
+                  <i data-lucide="keyboard" style="color: var(--text-muted);"></i>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label for="template-select">Pre-Load Email Templates (Choose to Test)</label>
+                  <select id="template-select" class="form-select">
+                    <option value="" disabled selected>Select a research template...</option>
+                    <!-- Populated from data.js -->
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label for="analyzer-subject">Email Subject Header</label>
+                  <input type="text" id="analyzer-subject" class="form-input" placeholder="e.g. Action Required: Login verification code">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label for="analyzer-body">Email Body Text</label>
+                  <textarea id="analyzer-body" class="form-textarea" placeholder="Paste full raw email body here..."></textarea>
+                </div>
+                <button id="btn-analyze" class="btn btn-primary" style="width: 100%;">
+                  <i data-lucide="sparkles"></i>
+                  <span>Execute AI Inference</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Side: Predictions & Insights -->
+            <div class="result-section">
+              <!-- Loader state -->
+              <div id="analyzer-loader" class="analyzer-loader">
+                <div class="spinner"></div>
+                <span class="analyzer-loader-text">Extracting vocabulary metrics & running model...</span>
+              </div>
+
+              <!-- Output Panel -->
+              <div id="analyzer-output" style="display: block;">
+                <!-- Initial instruction helper -->
+                <div id="analyzer-placeholder" class="card" style="text-align: center; padding: 48px 24px; color: var(--text-secondary);">
+                  <i data-lucide="fingerprint" style="width: 48px; height: 48px; color: var(--text-muted); margin-bottom: 16px;"></i>
+                  <h4>Awaiting Threat Vector Input</h4>
+                  <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Enter subject and body text, or load a template and click "Execute AI Inference" to verify threat status.</p>
+                </div>
+
+                <!-- Live Results -->
+                <div id="analyzer-results" style="display: none; flex-direction: column; gap: 20px;">
+                  
+                  <!-- Classification result banner -->
+                  <div class="result-header-card" id="verdict-banner">
+                    <div class="result-verdict">
+                      <span class="result-verdict-title">Model Decision</span>
+                      <span class="result-verdict-value" id="verdict-value">PHISHING DETECTED</span>
+                    </div>
+                    <div id="verdict-icon">
+                      <i data-lucide="shield-alert" style="width: 36px; height: 36px;"></i>
+                    </div>
+                  </div>
+
+                  <!-- Scores Meter -->
+                  <div class="scores-container">
+                    <div class="score-widget">
+                      <span class="score-widget-header">ML Confidence Score</span>
+                      <div class="score-display">
+                        <span class="score-num" id="confidence-num">98.5</span>
+                        <span class="score-pct">%</span>
+                      </div>
+                      <div class="score-bar-wrapper">
+                        <div id="confidence-bar" class="score-bar" style="background-color: var(--primary);"></div>
+                      </div>
+                    </div>
+                    <div class="score-widget">
+                      <span class="score-widget-header">Combined Threat Score</span>
+                      <div class="score-display">
+                        <span class="score-num" id="threat-num">85.0</span>
+                        <span class="score-pct">/100</span>
+                      </div>
+                      <div class="score-bar-wrapper">
+                        <div id="threat-bar" class="score-bar" style="background-color: var(--danger);"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- XAI Highlighted Content -->
+                  <div class="card xai-panel">
+                    <div class="chart-header" style="margin-bottom: 0;">
+                      <div class="xai-header">
+                        <i data-lucide="eye" style="width: 16px; height: 16px; color: var(--primary);"></i>
+                        <span>Explainable AI (XAI) Local Attribution</span>
+                      </div>
+                      <div class="xai-legend">
+                        <div class="legend-item">
+                          <span class="legend-color" style="background-color: var(--danger);"></span>
+                          <span>Phish Weight</span>
+                        </div>
+                        <div class="legend-item">
+                          <span class="legend-color" style="background-color: var(--warning);"></span>
+                          <span>Spam Weight</span>
+                        </div>
+                        <div class="legend-item">
+                          <span class="legend-color" style="background-color: var(--success);"></span>
+                          <span>Safe Weight</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="xai-content" id="xai-highlighted-body">
+                      <!-- Rendered text spans -->
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">
+                      * Hover over highlighted tokens to view custom SHAP-like attribution weights calculated on token occurrences.
+                    </span>
+                  </div>
+
+                  <!-- Security checks Grid -->
+                  <div class="reputation-grid">
+                    <div class="rep-card">
+                      <span class="rep-card-title">Hyperlink Checks</span>
+                      <div class="rep-card-value" id="url-rep-status">
+                        <i data-lucide="check-circle" style="color: var(--success);"></i>
+                        <span>Safe: No URLs found</span>
+                      </div>
+                    </div>
+                    <div class="rep-card">
+                      <span class="rep-card-title">Sender Reputation</span>
+                      <div class="rep-card-value" id="sender-rep-status">
+                        <i data-lucide="info" style="color: var(--warning);"></i>
+                        <span>Check Pending</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PAGE 3: AI INSIGHTS -->
+        <section id="insights-page" class="page">
+          <div class="metrics-grid">
+            <div class="card">
+              <div class="card-title">
+                <span>Top Spam Token</span>
+              </div>
+              <div class="metric-value" style="color: var(--danger);">viagra</div>
+              <div class="metric-sub">9.5 SHAP attribution weight</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Top Phish Token</span>
+              </div>
+              <div class="metric-value" style="color: var(--warning);">verify</div>
+              <div class="metric-sub">9.2 SHAP attribution weight</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Top Safe Token</span>
+              </div>
+              <div class="metric-value" style="color: var(--success);">jira</div>
+              <div class="metric-sub">-7.5 SHAP attribution weight</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Tokenizer Model</span>
+              </div>
+              <div class="metric-value" style="color: var(--accent);">BPE</div>
+              <div class="metric-sub">Byte-Pair Encoding vocab (RoBERTa)</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <!-- Left Side: Interactive NLP Pipeline -->
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>NLP Feature Extraction Pipeline Flow</h3>
+                <span class="badge active">Step-by-Step Transition</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; flex-grow: 1;">
+                <div class="pipeline-container" id="pipeline-steps-wrapper">
+                  <!-- Populated dynamically -->
+                </div>
+                <!-- Interactive Pipeline Detail Panel -->
+                <div class="card" style="background-color: rgba(255, 255, 255, 0.01); border-color: rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; justify-content: center; padding: 20px;">
+                  <div id="pipeline-detail-icon" style="color: var(--primary); margin-bottom: 12px;">
+                    <i data-lucide="info" style="width: 32px; height: 32px;"></i>
+                  </div>
+                  <h4 id="pipeline-detail-title" style="margin-bottom: 8px;">Select a pipeline step</h4>
+                  <p id="pipeline-detail-desc" style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                    Click on any step on the left flow diagrams to inspect how the email text transforms through natural language processing tokens and features into threat outputs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Global Feature Importance -->
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>Global Feature Importance</h3>
+                <i data-lucide="trending-up" style="color: var(--text-muted);"></i>
+              </div>
+              <div class="horizontal-bars" id="feature-bars-container">
+                <!-- Bar rows inserted dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom: Word Cloud Visualization -->
+          <div class="card">
+            <div class="chart-header" style="margin-bottom: 16px;">
+              <div>
+                <h3>Interactive Token Frequency Cloud</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Large words have higher correlation with spam/phishing models. Click to inspect their raw weights.</p>
+              </div>
+              <span class="badge accent">Word Cloud</span>
+            </div>
+            <div class="wordcloud-container" id="word-cloud-wrapper">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: MODEL EVALUATION -->
+        <section id="evaluation-page" class="page">
+          <!-- Metrics Cards -->
+          <div class="metrics-grid">
+            <div class="card primary-hover">
+              <div class="card-title">
+                <span>Model Accuracy</span>
+              </div>
+              <div class="metric-value">98.4%</div>
+              <div class="metric-sub">Total correct predictions</div>
+            </div>
+            <div class="card success-hover">
+              <div class="card-title">
+                <span>Precision</span>
+              </div>
+              <div class="metric-value">98.5%</div>
+              <div class="metric-sub">Low false alarms (False Positives)</div>
+            </div>
+            <div class="card accent-hover">
+              <div class="card-title">
+                <span>Recall (Sensitivity)</span>
+              </div>
+              <div class="metric-value">98.3%</div>
+              <div class="metric-sub">High detection rates (Low Misses)</div>
+            </div>
+            <div class="card warning-hover">
+              <div class="card-title">
+                <span>F1-Score</span>
+              </div>
+              <div class="metric-value">98.4%</div>
+              <div class="metric-sub">Harmonic mean of precision & recall</div>
+            </div>
+          </div>
+
+          <!-- Confusion Matrix & ROC Curve -->
+          <div class="charts-grid">
+            <!-- Confusion Matrix -->
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>RoBERTa Classifier Confusion Matrix</h3>
+                <i data-lucide="grid" style="color: var(--text-muted);"></i>
+              </div>
+              <div class="confusion-matrix-container">
+                <div class="matrix-grid">
+                  <!-- Row 0: Header labels -->
+                  <div></div>
+                  <div class="matrix-label-top">Predicted Class</div>
+                  <div></div>
+                  <div></div>
+
+                  <!-- Row 1: Sub-headers -->
+                  <div></div>
+                  <div class="matrix-header-cell">Legitimate</div>
+                  <div class="matrix-header-cell">Spam</div>
+                  <div class="matrix-header-cell">Phishing</div>
+
+                  <!-- Row 2: Actual Legitimate -->
+                  <div class="matrix-row-label">Legit (Actual)</div>
+                  <div class="matrix-cell tp-legit" data-tooltip="True Negative: Correctly classified safe emails">
+                    <span class="matrix-cell-val" id="cm-0-0">715</span>
+                    <span class="matrix-cell-lbl">98.9%</span>
+                  </div>
+                  <div class="matrix-cell error-cell" data-tooltip="False Positive (Spam): Legitimate classified as Spam">
+                    <span class="matrix-cell-val" id="cm-0-1">6</span>
+                    <span class="matrix-cell-lbl">0.8%</span>
+                  </div>
+                  <div class="matrix-cell error-cell" data-tooltip="False Positive (Phish): Legitimate classified as Phishing">
+                    <span class="matrix-cell-val" id="cm-0-2">2</span>
+                    <span class="matrix-cell-lbl">0.3%</span>
+                  </div>
+
+                  <!-- Row 3: Actual Spam -->
+                  <div class="matrix-row-label">Spam (Actual)</div>
+                  <div class="matrix-cell error-cell" data-tooltip="False Negative (Spam): Spam classified as Safe">
+                    <span class="matrix-cell-val" id="cm-1-0">5</span>
+                    <span class="matrix-cell-lbl">1.2%</span>
+                  </div>
+                  <div class="matrix-cell tp-spam" data-tooltip="True Positive (Spam): Correctly classified Spam">
+                    <span class="matrix-cell-val" id="cm-1-1">401</span>
+                    <span class="matrix-cell-lbl">97.3%</span>
+                  </div>
+                  <div class="matrix-cell error-cell" data-tooltip="Misclassification: Spam classified as Phishing">
+                    <span class="matrix-cell-val" id="cm-1-2">6</span>
+                    <span class="matrix-cell-lbl">1.5%</span>
+                  </div>
+
+                  <!-- Row 4: Actual Phishing -->
+                  <div class="matrix-row-label">Phish (Actual)</div>
+                  <div class="matrix-cell error-cell" data-tooltip="False Negative (Phish): Phishing classified as Safe">
+                    <span class="matrix-cell-val" id="cm-2-0">4</span>
+                    <span class="matrix-cell-lbl">1.4%</span>
+                  </div>
+                  <div class="matrix-cell error-cell" data-tooltip="Misclassification: Phishing classified as Spam">
+                    <span class="matrix-cell-val" id="cm-2-1">8</span>
+                    <span class="matrix-cell-lbl">2.8%</span>
+                  </div>
+                  <div class="matrix-cell tp-phish" data-tooltip="True Positive (Phish): Correctly classified Phishing">
+                    <span class="matrix-cell-val" id="cm-2-2">273</span>
+                    <span class="matrix-cell-lbl">95.8%</span>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: auto;">
+                * Hover over cells in the grid to view descriptions of True Positive (TP), True Negative (TN), and False Alarm rates.
+              </p>
+            </div>
+
+            <!-- ROC Curve Graph -->
+            <div class="card chart-card">
+              <div class="chart-header">
+                <h3>Receiver Operating Characteristic (ROC)</h3>
+                <div class="badge success">AUC: 0.992</div>
+              </div>
+              <div class="chart-container">
+                <canvas id="rocChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model comparison list -->
+          <div class="card">
+            <div class="chart-header" style="margin-bottom: 20px;">
+              <h3>Comparative Algorithms Performance Benchmarks</h3>
+              <span class="badge accent">N-Fold Cross Validation</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table" id="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1 Score</th>
+                    <th>Avg Latency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated from data.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: DATASET EXPLORER -->
+        <section id="dataset-page" class="page">
+          <!-- Overview statistics Row -->
+          <div class="metrics-grid">
+            <div class="card">
+              <div class="card-title">
+                <span>Total Samples</span>
+              </div>
+              <div class="metric-value">10,000</div>
+              <div class="metric-sub">Balanced dataset splits</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Vocabulary Tokens</span>
+              </div>
+              <div class="metric-value">15,420</div>
+              <div class="metric-sub">Unique corpus terms</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Avg Length</span>
+              </div>
+              <div class="metric-value">442 char</div>
+              <div class="metric-sub">Standard letter length</div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>URLs Contained</span>
+              </div>
+              <div class="metric-value">2,842</div>
+              <div class="metric-sub">Total parsed links</div>
+            </div>
+          </div>
+
+          <!-- Dataset list card -->
+          <div class="card">
+            <div class="chart-header" style="margin-bottom: 16px;">
+              <h3>Training Dataset Corpus Viewer</h3>
+              <span class="badge accent">Interactive Data Table</span>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+              <div class="filter-controls">
+                <input type="text" id="explorer-search" class="form-input" placeholder="Search by subject keyword..." style="max-width: 300px;">
+                <select id="explorer-filter-class" class="form-select" style="max-width: 200px;">
+                  <option value="ALL">All Categories</option>
+                  <option value="Legitimate">Legitimate</option>
+                  <option value="Spam">Spam</option>
+                  <option value="Phishing">Phishing</option>
+                </select>
+              </div>
+              <span class="pagination-info" id="explorer-showing-text">Showing 1 to 10 of 20 entries</span>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+              <table class="table" id="dataset-table">
+                <thead>
+                  <tr>
+                    <th>Record ID</th>
+                    <th>Subject Header</th>
+                    <th>Classification Category</th>
+                    <th>Ingestion Date</th>
+                    <th>Length</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dataset-table-body">
+                  <!-- JS inserts rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Pagination -->
+            <div class="pagination">
+              <div class="pagination-info">
+                Page <span id="current-page-num">1</span> of <span id="total-page-num">2</span>
+              </div>
+              <div class="pagination-buttons">
+                <button class="btn-small" id="btn-prev-page">Previous</button>
+                <button class="btn-small" id="btn-next-page">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Inspector Modal -->
+  <div class="modal-overlay" id="inspect-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Dataset Record Inspector</h3>
+        <button class="modal-close" id="btn-close-modal">
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="modal-field">
+            <span class="modal-label">Record ID</span>
+            <span class="modal-val-text" id="modal-id">101</span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-label">ML Class Category</span>
+            <span class="modal-val-text" id="modal-category">Phishing</span>
+          </div>
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Subject Header</span>
+          <span class="modal-val-text" id="modal-subject">Urgent verify details</span>
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Ingested Timestamp</span>
+          <span class="modal-val-text" id="modal-date">2026-06-03</span>
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Extracted Features</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+            <div class="rep-card">
+              <span class="rep-card-title">Length</span>
+              <span class="rep-card-value" id="modal-feat-len">342</span>
+            </div>
+            <div class="rep-card">
+              <span class="rep-card-title">URLs</span>
+              <span class="rep-card-value" id="modal-feat-urls">1</span>
+            </div>
+            <div class="rep-card">
+              <span class="rep-card-title">Caps Ratio</span>
+              <span class="rep-card-value" id="modal-feat-caps">12%</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Parsed Corpus Body Snippet</span>
+          <div class="modal-val-body" id="modal-body-content">
+            Sample text content populated from list database records.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
